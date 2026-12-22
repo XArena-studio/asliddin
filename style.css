@@ -1,0 +1,151 @@
+:root {
+  color-scheme: dark;
+  --bg: #050404;
+  --panel: #161413;
+  --ink: #f3ede4;
+  --soft: #c0b7ac;
+  --cut: #ff4326;
+  --gut: max(4vw, 18px);
+  --tasma: 92px;
+  --disp: "Sofia Sans Extra Condensed", "Arial Narrow", Impact, sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; margin: 0 }
+html { background: var(--bg); scrollbar-width: none }
+html::-webkit-scrollbar { display: none }
+body { background: var(--bg); color: var(--ink); font: 17px/1.5 "Sofia Sans", system-ui, sans-serif; overflow-x: clip; -webkit-font-smoothing: antialiased }
+img { display: block; max-width: 100% }
+a { color: inherit }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+:focus-visible { outline: 2px solid var(--cut); outline-offset: 4px }
+::selection { background: var(--cut); color: #0a0909 }
+h1, h2, h3 { font-family: var(--disp); font-weight: 800; line-height: .9; text-wrap: balance }
+
+#sahna { position: fixed; inset: 0; width: 100%; height: 100lvh; display: none }
+.shade { position: fixed; inset: auto 0 0; height: 62vh; background: linear-gradient(#05040400, #050404b0 52%, #050404ee); pointer-events: none; display: none }
+.uch #sahna, .uch .shade { display: block }
+
+/* yuklash */
+#yuk { position: fixed; inset: 0; z-index: 9; background: var(--bg); display: none; place-content: center; gap: 14px; justify-items: center; transition: opacity .5s, visibility .5s }
+.uch #yuk { display: grid }
+.tayyor #yuk { opacity: 0; visibility: hidden }
+#yuk-tc { font: 800 84px/1 var(--disp); font-variant-numeric: tabular-nums }
+#yuk-chiziq { width: 180px; height: 2px; background: var(--cut); transform: scaleX(0); transform-origin: 0 50% }
+
+/* menyu */
+.nav { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; padding: 8px var(--gut) 34px; background: linear-gradient(#050404b8, #05040400); pointer-events: none }
+.nav span { display: flex; gap: clamp(16px, 2.4vw, 36px) }
+.nav a { pointer-events: auto; text-decoration: none; font-weight: 600; padding: 10px 0; text-underline-offset: 6px }
+.nav a:hover { text-decoration: underline }
+
+.btn { display: inline-flex; align-items: center; flex: none; min-height: 50px; padding: 0 24px; background: var(--ink); color: #0a0909; font-weight: 600; text-decoration: none; transition: background .2s }
+.btn:hover { background: var(--cut) }
+
+/* sahnalar */
+main { position: relative; overflow: clip }
+.stop { position: relative }
+.uch .stop { height: 190vh }
+.uch .hero { height: 150vh }
+.in { padding: 0 var(--gut) }
+.uch .in { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: calc(var(--tasma) + 34px); will-change: opacity, transform }
+.off { pointer-events: none }
+.kinoga .in, .kinoga .nav, .kinoga .desk, .kinoga .shade { opacity: 0 !important; transition: opacity .3s }
+
+.uch h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.lead { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px 40px }
+.lead p { font-size: 21px; line-height: 1.4; max-width: 24em }
+
+.about p { font: 500 clamp(34px, 4.4vw, 76px)/1.04 var(--disp); max-width: 15em; text-wrap: pretty; text-shadow: 0 0 40px #050404 }
+
+.xizmat { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 clamp(18px, 2.6vw, 44px); margin-top: clamp(14px, 2.4vh, 28px) }
+.xizmat button { padding: 6px 0; font: 800 clamp(34px, 4.4vw, 76px)/1 var(--disp); color: var(--cut); transition: color .2s }
+.xizmat button:hover { color: var(--ink) }
+
+.uch .work { cursor: pointer }
+.uch .work img { display: none }
+.work h2 { font-size: clamp(50px, 7.6vw, 138px); max-width: 9.5em; text-shadow: 0 2px 50px #050404a0 }
+.meta { display: flex; align-items: center; justify-content: space-between; gap: 16px 40px; padding-top: 20px }
+.meta p { font-size: 19px; max-width: 46em; text-shadow: 0 0 20px #050404 }
+
+.uch .credits { height: auto; min-height: 150vh; padding-top: 50vh }
+.credits .in { text-align: center }
+.uch .credits .in { position: relative; height: auto; min-height: 100svh; justify-content: center; padding-top: 90px }
+.credits dl { display: grid; grid-template-columns: 1fr 1fr; gap: 18px clamp(18px, 2.4vw, 36px); font: 500 clamp(26px, 2.7vw, 42px)/1.15 var(--disp) }
+.credits dl + dl { margin-top: 18px }
+.credits dt { text-align: right; color: var(--soft) }
+.credits dd { text-align: left }
+.credits dd a { display: block; width: fit-content; text-decoration: none; padding: 3px 0 }
+.credits dd a:hover { color: var(--cut) }
+.credits h2 { font-size: clamp(56px, 9.6vw, 170px); margin: clamp(40px, 7vh, 90px) 0 28px }
+.contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px }
+
+/* montaj tasmasi */
+.desk { position: fixed; inset: auto 0 0; z-index: 4; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 22px; padding: 16px var(--gut) max(18px, env(safe-area-inset-bottom)); height: var(--tasma) }
+#tc { font-variant-numeric: tabular-nums; font-weight: 600; min-width: 4.6em }
+.tl { position: relative; height: 48px; cursor: ew-resize; touch-action: none; user-select: none }
+.clips { display: flex; gap: 2px; height: 100% }
+.clips i { display: grid; place-items: center; background: #1b1817 center/cover; opacity: .55; border-radius: 3px; font: 600 14px/1.1 "Sofia Sans", sans-serif; color: var(--soft); overflow: hidden; transition: opacity .25s }
+.clips i.on { opacity: 1; color: var(--ink) }
+.head { position: absolute; top: -9px; bottom: -6px; left: -1px; width: 2px; background: var(--cut); pointer-events: none; will-change: transform }
+.head::before { content: ""; position: absolute; top: 0; left: -6px; width: 14px; height: 13px; background: var(--cut); clip-path: polygon(0 0, 100% 0, 100% 50%, 50% 100%, 0 50%) }
+
+/* 3D siz ko'rinish */
+.tekis .stop { padding: clamp(60px, 9vw, 130px) 0 }
+.tekis .hero { min-height: 92svh; display: flex; align-items: flex-end }
+.tekis .hero .in { width: 100% }
+.tekis h1 { font-size: 34vw; line-height: .8; margin: 0 0 40px -.03em }
+.tekis .work img { width: 100%; aspect-ratio: 2.1; object-fit: cover; margin-bottom: 26px }
+.tekis .work { cursor: pointer }
+.tekis .credits { padding-bottom: calc(var(--tasma) + 60px) }
+.tekis .desk { background: #050404e6 }
+
+/* kinozal */
+dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: #000; color: var(--ink) }
+dialog[open] { display: flex; flex-direction: column }
+html:has(dialog[open]) { overflow: hidden }
+dialog::backdrop { background: #000 }
+.screen { flex: 1; min-height: 0; container-type: size; position: relative; display: flex; align-items: center; justify-content: safe center; gap: 14px; overflow: auto hidden; scrollbar-width: none }
+.screen::-webkit-scrollbar { display: none }
+.qism { position: relative; flex: none; width: min(92cqw, 100cqh * 16 / 9); aspect-ratio: 16 / 9; background: #0d0a09; animation: ochil .5s both }
+.bir .qism { width: min(100cqw, 100cqh * 16 / 9) }
+.qism.tik { width: auto; height: min(100cqh, max((100cqw - 60px) / var(--n) * 16 / 9, 62cqh)); aspect-ratio: 9 / 16 }
+.qism > * { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; padding: 0 }
+.qism video, .qism img { width: 100%; height: 100%; object-fit: contain; background: #000 }
+.qism img { opacity: .45; transition: opacity .25s }
+.qism button:hover img { opacity: .8 }
+.qism button:focus-visible { outline-offset: -4px }
+@keyframes ochil { from { opacity: 0 } }
+.qismlar { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 26px; padding: 8px var(--gut) 0 }
+.qismlar:empty { display: none }
+.qismlar button { min-height: 44px; padding: 0; color: var(--soft); font-weight: 600 }
+.qismlar button:hover { color: var(--ink) }
+.qismlar [aria-pressed=true] { color: var(--ink); box-shadow: inset 0 -2px var(--cut) }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 28px; padding: 14px var(--gut) max(14px, env(safe-area-inset-bottom)) }
+.bar h3 { font-size: 30px }
+.bar div { display: flex; flex-wrap: wrap; gap: 0 24px }
+.bar button, .bar a { min-height: 44px; display: inline-flex; align-items: center; padding: 0; font-weight: 600; text-decoration: none }
+.bar button:hover, .bar a:hover { color: var(--cut) }
+
+@media (max-width: 760px) {
+  :root { --tasma: 78px }
+  .lead, .meta { flex-direction: column; align-items: flex-start }
+  .lead p { font-size: 18px }
+  .meta { gap: 16px }
+  .meta p { font-size: 17px }
+  .work h2 { font-size: clamp(46px, 14vw, 84px) }
+  .credits dl { font-size: 22px; gap: 9px 16px }
+  .credits dl + dl { margin-top: 9px }
+  .credits dd a { padding: 0 0 6px }
+  .credits h2 { margin: 34px 0 22px }
+  .desk { grid-template-columns: 1fr }
+  #tc { display: none }
+  .tl { height: 42px }
+  .clips i { font-size: 0 }
+  .screen { scroll-snap-type: x mandatory; padding-inline: 7vw }
+  .qismlar { gap: 0 18px }
+  .qism { scroll-snap-align: center; width: 86vw }
+  .bir.screen { padding-inline: 0 }
+  .qism.tik { width: auto; height: min(100cqh, 86vw * 16 / 9) }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
