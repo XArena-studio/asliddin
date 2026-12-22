@@ -12,6 +12,26 @@
   };
   let sahna = null;
 
+  /* ---------- Til: havoladagi ?til=ru, keyin oxirgi tanlov, keyin o'zbekcha ---------- */
+  const TILLAR = ['uz', 'ru', 'en'];
+  const xotira = v => { try { return v ? localStorage.setItem('til', v) : localStorage.getItem('til'); } catch { return null; } };
+  let til = Math.max(0, TILLAR.indexOf([new URLSearchParams(location.search).get('til'), xotira()].find(t => TILLAR.includes(t))));
+  const T = (x, joy = {}) => {
+    const s = (Array.isArray(x) ? x[til] ?? x[0] : x).replace(/\{(\w+)\}/g, (_, k) => joy[k]);
+    return til === 1 ? s.replace(/(^|\s)([а-яё\d]{1,2}) /gi, '$1$2\u00a0') : s; // ruschada "в", "от" kabi so'zlar qator oxirida qolmaydi
+  };
+  const matnlar = [];
+  const matn = yoz => { matnlar.push(yoz); yoz(); }; // til almashganda qayta yoziladi
+
+  matn(() => {
+    root.lang = TILLAR[til];
+    document.title = T(MATN.sarlavha);
+    document.querySelector('meta[name=description]').content = T(MATN.tavsif);
+    document.querySelectorAll('[data-m]').forEach(e => { e.textContent = T(MATN[e.dataset.m]); });
+    document.querySelectorAll('[data-l]').forEach(e => { e.setAttribute('aria-label', T(MATN[e.dataset.l])); });
+    [...$('til').children].forEach((b, i) => b.setAttribute('aria-pressed', i === til));
+  });
+
   // index.html papkadan ikki marta bosib ochilganda brauzer lavhalarni 3D ga bermaydi:
   // shunda ularning lavhalar/fayl ichidagi nusxasi ishlatiladi. Internetda bu kerak emas.
   const manba = location.protocol !== 'file:' ? async url => url : url => new Promise((ok, xato) => {
@@ -22,13 +42,19 @@
 
   /* ---------- Ishlar bo'limlari ---------- */
   ISHLAR.forEach((w, i) => {
+    const h2 = el('h2'), tur = el('b'), izoh = el('span');
+    const btn = el('a', { className: 'btn', href: havola(w.qismlar[0]) }), n = w.qismlar.length;
+    matn(() => {
+      h2.textContent = T(w.nom);
+      tur.textContent = `${T(w.tur)}. `;
+      izoh.textContent = T(w.izoh);
+      btn.textContent = n > 1 ? T(MATN.videolarniKor, { n }) : T(MATN.videoniKor);
+    });
     const s = el('section', { className: 'stop work' },
       el('div', { className: 'in' },
         el('img', { src: rasm(w), alt: '', loading: 'lazy' }),
-        el('h2', { textContent: w.nom }),
-        el('div', { className: 'meta' },
-          el('p', {}, el('b', { textContent: `${w.tur}. ` }), w.izoh),
-          el('a', { className: 'btn', href: havola(w.qismlar[0]), textContent: w.qismlar.length > 1 ? `${w.qismlar.length} ta videoni ko‘rish` : 'Videoni ko‘rish' }))));
+        h2,
+        el('div', { className: 'meta' }, el('p', {}, tur, izoh), btn)));
     s.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
@@ -40,8 +66,10 @@
   /* ---------- Xizmatlar: har biri o'z namunasiga olib boradi ---------- */
   XIZMATLAR.forEach(x => {
     const i = ISHLAR.findIndex(w => w.lavha === x.ish);
-    $('xizmat').append(el('li', {}, el('button', { type: 'button', textContent: x.nom, onclick: () => bor(i + 2) })));
-    $('rollar').append(el('dt', { textContent: x.nom }), el('dd', { textContent: 'Asliddin' }));
+    const b = el('button', { type: 'button', onclick: () => bor(i + 2) }), dt = el('dt');
+    matn(() => { b.textContent = dt.textContent = T(x.nom); });
+    $('xizmat').append(el('li', {}, b));
+    $('rollar').append(dt, el('dd', { textContent: 'Asliddin' }));
   });
 
   /* ---------- Aloqa ---------- */
@@ -72,10 +100,11 @@
 
   /* ---------- Montaj tasmasi: butun saytni suradi ---------- */
   const tl = $('tl'), head = $('head');
-  const nomlar = ['Asliddin', 'Men haqimda', ...ISHLAR.map(w => w.nom), 'Aloqa'];
+  const nomlar = ['Asliddin', MATN.haqimda, ...ISHLAR.map(w => w.nom), MATN.aloqa];
   const clips = nomlar.map((nom, i) => {
     const w = ISHLAR[i - 2];
-    const c = el('i', { textContent: w ? '' : i === 0 ? 'Bosh' : nom });
+    const c = el('i');
+    if (!w) matn(() => { c.textContent = T(i === 0 ? MATN.bosh : i === 1 ? nom : MATN.aloqaTasma); });
     c.style.flex = `${i === 0 || i === LAST ? .5 : 1} 1 0`;
     if (w) c.style.backgroundImage = `url(${rasm(w)})`;
     $('clips').append(c);
@@ -83,6 +112,7 @@
   });
   tl.setAttribute('aria-valuemax', nomlar.length);
   let width = 0, now = -1;
+  matn(() => { if (now >= 0) tl.setAttribute('aria-valuetext', T(nomlar[now])); });
   const chiz = p => {
     head.style.transform = `translateX(${p / LAST * width}px)`;
     const s = p * 12, f = n => String(Math.floor(n)).padStart(2, '0');
@@ -92,7 +122,7 @@
       now = i;
       clips.forEach((c, k) => c.classList.toggle('on', k === i));
       tl.setAttribute('aria-valuenow', i + 1);
-      tl.setAttribute('aria-valuetext', nomlar[i]);
+      tl.setAttribute('aria-valuetext', T(nomlar[i]));
     }
     if (sahna) $('soya').style.opacity = clamp(p, .3, 1);
     if (sahna) inner.forEach((e, k) => {
@@ -123,6 +153,31 @@
     history.replaceState(null, '', `#${id}`);
   }));
 
+  /* ---------- Til tugmasi ---------- */
+  const tilga = async i => {
+    if (i === til) return;
+    // kirill harflari kelguncha biroz kutamiz, aks holda matn boshqa shriftda lipillaydi
+    const shrift = f => document.fonts.load(f, i === 1 ? 'Жя' : 'Aa');
+    await Promise.race([Promise.all(['500 40px "Sofia Sans Extra Condensed"', '800 40px "Sofia Sans Extra Condensed"', '400 17px "Sofia Sans"', '600 17px "Sofia Sans"'].map(shrift)).catch(() => {}), new Promise(r => setTimeout(r, 900))]);
+    const p = pOf(scrollY);
+    til = i;
+    xotira(TILLAR[i]);
+    matnlar.forEach(yoz => yoz());
+    const u = new URL(location);
+    if (i) u.searchParams.set('til', TILLAR[i]); else u.searchParams.delete('til');
+    try { history.replaceState(null, '', u); } catch {}
+    olcha();
+    bor(p, 'instant'); // matn uzayib-qisqarsa ham o'sha joyda qolamiz
+  };
+  const tilTugma = $('til'), tilOch = v => tilTugma.classList.toggle('och', v);
+  tilTugma.addEventListener('click', e => {
+    const i = [...tilTugma.children].indexOf(e.target.closest('button'));
+    if (i < 0) return;
+    if (i === til) tilOch(); else { tilOch(false); tilga(i); } // telefonda bitta tugma turadi, bosilsa qolganlari ochiladi
+  });
+  addEventListener('pointerdown', e => { if (!tilTugma.contains(e.target)) tilOch(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') tilOch(false); });
+
   const yangila = () => { const p = pOf(scrollY); if (sahna) sahna.borish(p); else chiz(p); };
   addEventListener('scroll', yangila, { passive: true });
   const sizeWatch = new ResizeObserver(() => { width = tl.clientWidth; olcha(); yangila(); });
@@ -143,10 +198,10 @@
       const x = w.qismlar[n];
       f.classList.toggle('on', n === k);
       if (n !== k) {
-        if (!f.querySelector('button')) f.replaceChildren(el('button', { type: 'button', ariaLabel: `${x.nom}: ko‘rish`, onclick: () => qoy(n) }, el('img', { src: poster(x), alt: '' })));
+        if (!f.querySelector('button')) f.replaceChildren(el('button', { type: 'button', ariaLabel: T(MATN.kor, { nom: T(x.nom) }), onclick: () => qoy(n) }, el('img', { src: poster(x), alt: '' })));
       } else if (x.yt) f.replaceChildren(el('iframe', {
         src: `https://www.youtube-nocookie.com/embed/${x.yt}?autoplay=1&rel=0${x.bosh ? `&start=${x.bosh}` : ''}`,
-        title: `${w.nom}: ${x.nom}`,
+        title: `${T(w.nom)}: ${T(x.nom)}`,
         allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen',
         allowFullscreen: true,
         referrerPolicy: 'strict-origin-when-cross-origin',
@@ -177,12 +232,12 @@
   const show = i => {
     current = (i + ISHLAR.length) % ISHLAR.length;
     const w = ISHLAR[current];
-    $('kino-nom').textContent = w.nom;
+    $('kino-nom').textContent = T(w.nom);
     qism = -1;
     qator.style.setProperty('--n', w.qismlar.length);
     qator.classList.toggle('bir', w.qismlar.length === 1);
     qator.replaceChildren(...w.qismlar.map(q => el('div', { className: q.tik ? 'qism tik' : 'qism' })));
-    $('qismlar').replaceChildren(...(w.qismlar.length > 1 ? w.qismlar.map((q, k) => el('button', { type: 'button', textContent: q.nom, onclick: () => qoy(k) })) : []));
+    $('qismlar').replaceChildren(...(w.qismlar.length > 1 ? w.qismlar.map((q, k) => el('button', { type: 'button', textContent: T(q.nom), onclick: () => qoy(k) })) : []));
     if (!kino.open) {
       kino.showModal();
       $('close').focus(); // fokus YouTube ichida qolsa, Escape ishlamaydi

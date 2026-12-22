@@ -33,9 +33,13 @@ h1, h2, h3 { font-family: var(--disp); font-weight: 800; line-height: .9; text-w
 
 /* menyu */
 .nav { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; padding: 8px var(--gut) 34px; background: linear-gradient(#050404b8, #05040400); pointer-events: none }
-.nav span { display: flex; gap: clamp(16px, 2.4vw, 36px) }
+.nav > span { display: flex; gap: clamp(12px, 2.4vw, 36px) }
 .nav a { pointer-events: auto; text-decoration: none; font-weight: 600; padding: 10px 0; text-underline-offset: 6px }
 .nav a:hover { text-decoration: underline }
+.til { display: flex; gap: 14px }
+.til button { pointer-events: auto; padding: 10px 0; font-weight: 600; color: var(--soft) }
+.til button:hover { color: var(--ink) }
+.til [aria-pressed=true] { color: var(--ink); text-decoration: underline 2px var(--cut); text-underline-offset: 6px }
 
 .btn { display: inline-flex; align-items: center; flex: none; min-height: 50px; padding: 0 24px; background: var(--ink); color: #0a0909; font-weight: 600; text-decoration: none; transition: background .2s }
 .btn:hover { background: var(--cut) }
@@ -125,8 +129,15 @@ dialog::backdrop { background: #000 }
 .bar button, .bar a { min-height: 44px; display: inline-flex; align-items: center; padding: 0; font-weight: 600; text-decoration: none }
 .bar button:hover, .bar a:hover { color: var(--cut) }
 
+@media (max-width: 1100px) { .clips i { font-size: 0 } }
 @media (max-width: 760px) {
   :root { --tasma: 78px }
+  .nav { font-size: min(17px, 4.5vw) }
+  .til { position: relative; flex-direction: column; gap: 0; width: 2em }
+  .til button { display: none; min-width: 44px; min-height: 45px; margin: 0 -11px; padding: 10px 11px }
+  .til [aria-pressed=true] { display: block; order: -1 }
+  .til.och { background: #050404e6; box-shadow: 0 0 0 11px #050404e6 }
+  .til.och button { display: block }
   .lead, .meta { flex-direction: column; align-items: flex-start }
   .lead p { font-size: 18px }
   .meta { gap: 16px }
@@ -139,7 +150,6 @@ dialog::backdrop { background: #000 }
   .desk { grid-template-columns: 1fr }
   #tc { display: none }
   .tl { height: 42px }
-  .clips i { font-size: 0 }
   .screen { scroll-snap-type: x mandatory; padding-inline: 7vw }
   .qismlar { gap: 0 18px }
   .qism { scroll-snap-align: center; width: 86vw }

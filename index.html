@@ -14,11 +14,14 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="uz" href="https://xarena-studio.github.io/asliddin/">
+<link rel="alternate" hreflang="ru" href="https://xarena-studio.github.io/asliddin/?til=ru">
+<link rel="alternate" hreflang="en" href="https://xarena-studio.github.io/asliddin/?til=en">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0909'/%3E%3Cpath d='M10 4h12v6l-5 5v13h-2V15l-5-5z' fill='%23ff4326'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@500;800&family=Sofia+Sans:wght@400;600&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" } }</script>
 <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('uch')</script>
 </head>
@@ -27,14 +30,19 @@
 <canvas id="sahna" aria-hidden="true"></canvas>
 <div class="shade" id="soya" aria-hidden="true"></div>
 
-<div id="yuk" role="status" aria-label="Yuklanmoqda"><b id="yuk-tc">00:00</b><i id="yuk-chiziq"></i></div>
+<div id="yuk" role="status" data-l="yuklanmoqda" aria-label="Yuklanmoqda"><b id="yuk-tc">00:00</b><i id="yuk-chiziq"></i></div>
 
-<nav class="nav" aria-label="Asosiy">
+<nav class="nav" data-l="menyu" aria-label="Asosiy">
   <a href="#bosh">Asliddin</a>
   <span>
-    <a href="#haqimda">Men haqimda</a>
-    <a href="#ishlar">Ishlar</a>
-    <a href="#aloqa">Aloqa</a>
+    <a href="#haqimda" data-m="haqimda">Men haqimda</a>
+    <a href="#ishlar" data-m="ishlar">Ishlar</a>
+    <a href="#aloqa" data-m="aloqa">Aloqa</a>
+    <span class="til" id="til" role="group" data-l="til" aria-label="Til">
+      <button type="button" lang="uz" aria-label="UZ, o‘zbekcha">UZ</button>
+      <button type="button" lang="ru" aria-label="RU, русский">RU</button>
+      <button type="button" lang="en" aria-label="EN, English">EN</button>
+    </span>
   </span>
 </nav>
 
@@ -43,15 +51,15 @@
     <div class="in">
       <h1>Asliddin</h1>
       <div class="lead">
-        <p>Video montajor. Reklama, dars, tadbir va reelslarga montaj, grafika, rang va AI sahnalar qilaman.</p>
-        <a class="btn" href="#ishlar">Ishlarni ko‘rish</a>
+        <p data-m="kirish">Video montajor. Reklama, dars, tadbir va reelslarga montaj, grafika, rang va AI sahnalar qilaman.</p>
+        <a class="btn" href="#ishlar" data-m="ishlarniKor">Ishlarni ko‘rish</a>
       </div>
     </div>
   </header>
 
   <section class="stop about" id="haqimda">
     <div class="in">
-      <p>Tasmadagi har bir kadr o‘zim ishlagan videolardan. Boshidan oxirigacha bitta qo‘ldan:</p>
+      <p data-m="men">Tasmadagi har bir kadr o‘zim ishlagan videolardan. Boshidan oxirigacha bitta qo‘ldan:</p>
       <ul class="xizmat" id="xizmat"></ul>
     </div>
   </section>
@@ -63,11 +71,11 @@
       <dl id="rollar"></dl>
       <dl>
         <dt>YouTube</dt>
-        <dd><a href="https://www.youtube.com/@iqtisodiyot" target="_blank" rel="noopener">Iqtisodiyot fakulteti</a><a href="https://www.youtube.com/@nordic_university" target="_blank" rel="noopener">Nordik Universiteti</a></dd>
+        <dd><a href="https://www.youtube.com/@iqtisodiyot" target="_blank" rel="noopener" data-m="iqtisodiyot">Iqtisodiyot fakulteti</a><a href="https://www.youtube.com/@nordic_university" target="_blank" rel="noopener" data-m="nordik">Nordik Universiteti</a></dd>
         <dt>Instagram</dt>
         <dd><a href="https://www.instagram.com/nordikstudent" target="_blank" rel="noopener">@nordikstudent</a><a href="https://www.instagram.com/nordic_edu" target="_blank" rel="noopener">@nordic_edu</a></dd>
       </dl>
-      <h2>Videongiz bormi? Yozing.</h2>
+      <h2 data-m="chaqiriq">Videongiz bormi? Yozing.</h2>
       <div class="contact" id="contact"></div>
     </div>
   </footer>
@@ -75,7 +83,7 @@
 
 <div class="desk" id="desk">
   <output id="tc" aria-hidden="true">00:00:00</output>
-  <div class="tl" id="tl" role="slider" tabindex="0" aria-label="Sayt tasmasi" aria-valuemin="1" aria-valuenow="1">
+  <div class="tl" id="tl" role="slider" tabindex="0" data-l="tasma" aria-label="Sayt tasmasi" aria-valuemin="1" aria-valuenow="1">
     <div class="clips" id="clips"></div>
     <i class="head" id="head"></i>
   </div>
@@ -87,16 +95,16 @@
   <div class="bar">
     <h3 id="kino-nom"></h3>
     <div>
-      <button type="button" id="prev">Oldingi</button>
-      <button type="button" id="next">Keyingi</button>
+      <button type="button" id="prev" data-m="oldingi">Oldingi</button>
+      <button type="button" id="next" data-m="keyingi">Keyingi</button>
       <a id="yt" target="_blank" rel="noopener">YouTube</a>
-      <button type="button" id="close">Yopish</button>
+      <button type="button" id="close" data-m="yopish">Yopish</button>
     </div>
   </div>
 </dialog>
 
-<script src="malumot.js"></script>
-<script src="sahna.js"></script>
-<script src="script.js"></script>
+<script src="malumot.js?v=2"></script>
+<script src="sahna.js?v=2"></script>
+<script src="script.js?v=2"></script>
 </body>
 </html>
